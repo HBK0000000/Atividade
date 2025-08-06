@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Meu Site</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+    
+    window.addEventListener('DOMContentLoaded', function() {
+        const params = new URLSearchParams(window.location.search);
+        const produto = params.get('produto');
+        if (produto) {
+            const inputProduto = document.querySelector('input[name="produto"]');
+            if (inputProduto) {
+                inputProduto.value = decodeURIComponent(produto);
+            }
+        }
+    });
+    </script>
+    <nav>
+        <a href="home.html">Home</a> 
+        <a href="sobre.html">Sobre</a> 
+        <a href="contato.html">Contato</a> 
+        <a href="produto.html">Produto</a>
+    </nav>
+    <main>
+        <h1>Contato</h1>
+        <section>
+            <p>Entre em contato comigo para comprar o produto! Preencha o formulário abaixo e retornarei o mais breve possível com informações sobre a compra.</p>
+            <form>
+                <input type="text" name="nome" placeholder="Digite seu nome completo" required style="display:block; margin-bottom:10px; width:100%; max-width:400px;">
+                <input type="email" name="email" placeholder="Digite seu email" required style="display:block; margin-bottom:10px; width:100%; max-width:400px;">
+                <input type="tel" name="telefone" placeholder="Digite seu telefone" required style="display:block; margin-bottom:10px; width:100%; max-width:400px;">
+                <input type="text" name="endereco" placeholder="Digite seu endereço completo" required style="display:block; margin-bottom:10px; width:100%; max-width:400px;">
+                <input type="text" name="produto" placeholder="Produto desejado" required style="display:block; margin-bottom:10px; width:100%; max-width:400px;">
+                <textarea name="mensagem" placeholder="Observações ou mensagem adicional" style="display:block; margin-bottom:10px; width:100%; max-width:400px;"></textarea>
+                <button type="submit" style="padding:8px 20px;">Finalizar Compra</button>
+            </form>
+        </section>
+    </main>
+    
+   
+</body>
+</html>
